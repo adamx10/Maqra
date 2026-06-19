@@ -4,58 +4,63 @@ import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../ui/colors";
 import { SPACING } from "../ui/spacing";
 import { TYPOGRAPHY } from "../ui/typography";
-import { Button } from "../components/Button";
+import { Badge } from "../components/Badge";
 
-// Placeholder data for history of profile photos
-const PHOTO_HISTORY = [
-  { id: "1", uri: "https://via.placeholder.com/100" },
-  { id: "2", uri: "https://via.placeholder.com/100" },
-  { id: "3", uri: "https://via.placeholder.com/100" },
+// Static mock data for reading history
+const READING_HISTORY = [
+  {
+    id: "1",
+    cover: "https://via.placeholder.com/80",
+    title: "Le Petit Prince",
+    author: "Antoine de Saint-Exupéry",
+    date: "2023-07-12",
+  },
+  {
+    id: "2",
+    cover: "https://via.placeholder.com/80",
+    title: "مقدمة ابن خلدون",
+    author: "Ibn Khaldun",
+    date: "2023-06-30",
+  },
 ];
 
-export const ProfileScreen = () => {
-  return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.title}>Profil • Profile</Text>
-      </View>
+export const ProfileScreen = () => (
+  <ScrollView
+    style={styles.container}
+    contentContainerStyle={styles.scrollContent}
+    showsVerticalScrollIndicator={false}
+  >
+    {/* Header */}
+    <View style={styles.header}>
+      <Text style={styles.title}>Profil • Profile</Text>
+    </View>
 
-      {/* Avatar placeholder */}
-      <View style={styles.avatarContainer}>
-        <View style={styles.avatarPlaceholder}>
-          <Text style={styles.avatarLetter}>R</Text>
+    {/* Avatar and user info */}
+    <View style={styles.avatarContainer}>
+      <View style={styles.avatarPlaceholder}>
+        <Text style={styles.avatarLetter}>R</Text>
+      </View>
+      <Text style={styles.userName}>Rachid BenAli</Text>
+      <Text style={styles.subtitle}>Reader</Text>
+    </View>
+
+    {/* Reading History Section */}
+    <View style={styles.historySection}>
+      <Text style={styles.sectionTitle}>Reading History</Text>
+      {READING_HISTORY.map((item) => (
+        <View key={item.id} style={styles.historyItem}>
+          <Image source={{ uri: item.cover }} style={styles.historyCover} />
+          <View style={styles.historyInfo}>
+            <Text style={styles.historyTitle}>{item.title}</Text>
+            <Text style={styles.historyAuthor}>{item.author}</Text>
+            <Badge text="Completed" type="Completed" />
+            <Text style={styles.historyDate}>{item.date}</Text>
+          </View>
         </View>
-      </View>
-
-      {/* Action buttons */}
-      <View style={styles.buttonsRow}>
-        <Button
-          label="Prendre une photo"
-          variant="primary"
-          icon={<Ionicons name="camera" size={20} color={COLORS.white} />}
-          style={styles.button}
-        />
-        <Button
-          label="Choisir depuis la galerie"
-          variant="secondary"
-          icon={<Ionicons name="images" size={20} color={COLORS.slate} />}
-          style={styles.button}
-        />
-      </View>
-
-      {/* History of previous profile photos */}
-      <View style={styles.historyContainer}>
-        <Text style={styles.sectionHeading}>Historique des photos</Text>
-        <View style={styles.historyList}>
-          {PHOTO_HISTORY.map((item) => (
-            <Image key={item.id} source={{ uri: item.uri }} style={styles.historyImage} />
-          ))}
-        </View>
-      </View>
-    </ScrollView>
-  );
-};
+      ))}
+    </View>
+  </ScrollView>
+);
 
 const styles = StyleSheet.create({
   container: {
@@ -98,32 +103,58 @@ const styles = StyleSheet.create({
     fontWeight: TYPOGRAPHY.fontWeights.bold,
     color: COLORS.white,
   },
-  buttonsRow: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    marginBottom: SPACING.lg,
+  userName: {
+    marginTop: SPACING.sm,
+    fontSize: TYPOGRAPHY.fontSizes.lg,
+    fontWeight: TYPOGRAPHY.fontWeights.semibold,
+    color: COLORS.slate,
   },
-  button: {
-    flex: 1,
-    marginHorizontal: SPACING.sm,
+  subtitle: {
+    fontSize: TYPOGRAPHY.fontSizes.sm,
+    color: COLORS.gray,
   },
-  historyContainer: {
+  historySection: {
     marginTop: SPACING.lg,
   },
-  sectionHeading: {
+  sectionTitle: {
     fontSize: TYPOGRAPHY.fontSizes.lg,
     fontWeight: TYPOGRAPHY.fontWeights.semibold,
     color: COLORS.slate,
     marginBottom: SPACING.sm,
   },
-  historyList: {
+  historyItem: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    marginBottom: SPACING.sm,
+    backgroundColor: COLORS.white,
+    borderRadius: 12,
+    padding: SPACING.sm,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.03,
+    shadowRadius: 4,
+    elevation: 2,
   },
-  historyImage: {
+  historyCover: {
     width: 80,
     height: 80,
     borderRadius: 8,
-    backgroundColor: COLORS.lightGray,
+  },
+  historyInfo: {
+    flex: 1,
+    marginLeft: SPACING.sm,
+  },
+  historyTitle: {
+    fontSize: TYPOGRAPHY.fontSizes.sm,
+    fontWeight: TYPOGRAPHY.fontWeights.bold,
+    color: COLORS.slate,
+  },
+  historyAuthor: {
+    fontSize: TYPOGRAPHY.fontSizes.xs,
+    color: COLORS.gray,
+  },
+  historyDate: {
+    fontSize: TYPOGRAPHY.fontSizes.xs,
+    color: COLORS.gray,
+    marginTop: 2,
   },
 });

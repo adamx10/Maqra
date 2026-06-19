@@ -6,15 +6,16 @@ import { Ionicons } from "@expo/vector-icons";
 // --- PRESENTATIONAL SCREEN IMPORTS ---
 import { LibraryScreen } from "../src/screens/LibraryScreen";
 import { BookDetailScreen } from "../src/screens/BookDetailScreen";
-import { StatsScreen } from "../src/screens/StatsScreen";
+import { ProfileScreen } from "../src/screens/ProfileScreen";
 
 // --- CORE UTILS & DATA IMPORTS ---
 import { COLORS } from "../src/ui/colors";
 import { MOCK_BOOKS, Book } from "../src/data/mockBooks";
+import { StatsScreen } from "@/src/screens/StatsScreen";
 
 export default function App() {
   // Navigation tabs state managed at the root coordinator level
-  const [activeTab, setActiveTab] = useState<"library" | "stats">("library");
+  const [activeTab, setActiveTab] = useState<"library" | "stats" | "profile">("library");
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilter, setSelectedFilter] = useState<"All" | "Reading" | "Completed" | "To Read">("All");
@@ -49,8 +50,10 @@ export default function App() {
             onSelectBook={setSelectedBook}
             onAddBookPress={() => alert("Add Book UI Triggered")}
           />
-        ) : (
+        ) : activeTab === "stats" ? (
           <StatsScreen />
+        ) : (
+          <ProfileScreen />
         )}
 
         {/* Tab Routing Bottom Navigation */}
@@ -93,6 +96,25 @@ export default function App() {
                 ]}
               >
                 الإحصائيات • Stats
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tabItem, activeTab === "profile" && styles.activeTabItem]}
+              onPress={() => setActiveTab("profile")}
+              activeOpacity={0.8}
+            >
+              <Ionicons
+                name={activeTab === "profile" ? "person" : "person-outline"}
+                size={22}
+                color={activeTab === "profile" ? COLORS.majorelleBlue : COLORS.gray}
+              />
+              <Text
+                style={[
+                  styles.tabLabel,
+                  { color: activeTab === "profile" ? COLORS.majorelleBlue : COLORS.gray },
+                ]}
+              >
+                الملف • Profile
               </Text>
             </TouchableOpacity>
           </View>

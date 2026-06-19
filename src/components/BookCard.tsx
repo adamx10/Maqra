@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View, Image } from "react-native";
 import { COLORS } from "../ui/colors";
 import { SPACING } from "../ui/spacing";
 import { TYPOGRAPHY } from "../ui/typography";
@@ -16,12 +16,16 @@ export const BookCard = ({ book, onPress }: BookCardProps) => {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.9}>
       {/* Cover representation */}
-      <View style={[styles.cover, { backgroundColor: book.coverColor }]}>
-        <Text style={styles.coverText}>
-          {book.title.charAt(0).toUpperCase()}
-        </Text>
-        <View style={styles.spine} />
-      </View>
+      {book.coverImage ? (
+        <Image source={{ uri: book.coverImage }} style={styles.coverImage} />
+      ) : (
+        <View style={[styles.cover, { backgroundColor: book.coverColor }]}>
+          <Text style={styles.coverText}>
+            {book.title.charAt(0).toUpperCase()}
+          </Text>
+          <View style={styles.spine} />
+        </View>
+      )}
 
       {/* Book details */}
       <View style={styles.info}>
@@ -98,6 +102,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 8,
     borderBottomLeftRadius: 8,
   },
+  coverImage: { width: 60, height: 85, borderRadius: 8 },
   coverText: {
     fontSize: 24,
     fontWeight: TYPOGRAPHY.fontWeights.bold,
