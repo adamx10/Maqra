@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { BookAnimation } from "../components/BookAnimation";
 import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { BookCard } from "../components/BookCard";
@@ -61,6 +62,9 @@ export const LibraryScreen = ({
   return (
     <View style={styles.container}>
       <ZelligePattern />
+
+      {/* Book opening animation */}
+      <BookAnimation />
 
       {/* Header section */}
       <View style={styles.header}>

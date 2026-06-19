@@ -4,31 +4,30 @@ import LottieView from "lottie-react-native";
 import { SPACING } from "../ui/spacing";
 
 /**
- * Lightweight book-opening animation component.
- * Placed at the top of Home screen (LibraryScreen).
- * Uses a small Lottie animation from a public URL.
- * No additional logic – pure UI component.
+ * BookAnimation
+ * Renders a locally-bundled Lottie book-opening animation.
+ * ✅ autoPlay + loop — no logic, no state, pure UI.
  */
-export const BookAnimation = () => {
-  return (
-    <View style={styles.container}>
-      <LottieView
-        source={{ uri: "https://assets2.lottiefiles.com/packages/lf20_x62chJ.json" }}
-        autoPlay
-        loop={false}
-        style={styles.animation}
-      />
-    </View>
-  );
-};
+export const BookAnimation = () => (
+  <View style={styles.container}>
+    <LottieView
+      source={require("../../assets/animations/book-opening.json")}
+      autoPlay
+      loop
+      style={styles.animation}
+      resizeMode="contain"
+    />
+  </View>
+);
 
 const styles = StyleSheet.create({
   container: {
     alignItems: "center",
-    marginBottom: SPACING.md,
+    justifyContent: "center",
+    marginBottom: SPACING.sm,
   },
   animation: {
-    width: 120,
-    height: 120,
+    width: 130,
+    height: 130,
   },
 });

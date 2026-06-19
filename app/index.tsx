@@ -7,6 +7,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { LibraryScreen } from "../src/screens/LibraryScreen";
 import { BookDetailScreen } from "../src/screens/BookDetailScreen";
 import { ProfileScreen } from "../src/screens/ProfileScreen";
+import SplashScreen from "../src/screens/SplashScreen";
 
 // --- CORE UTILS & DATA IMPORTS ---
 import { COLORS } from "../src/ui/colors";
@@ -14,6 +15,9 @@ import { MOCK_BOOKS, Book } from "../src/data/mockBooks";
 import { StatsScreen } from "@/src/screens/StatsScreen";
 
 export default function App() {
+  // Splash screen — shown once on launch
+  const [showSplash, setShowSplash] = useState(true);
+
   // Navigation tabs state managed at the root coordinator level
   const [activeTab, setActiveTab] = useState<"library" | "stats" | "profile">("library");
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
@@ -33,6 +37,11 @@ export default function App() {
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
         <StatusBar barStyle="dark-content" backgroundColor={COLORS.cream} />
+
+        {/* Intro splash — rendered on top until dismissed */}
+        {showSplash && (
+          <SplashScreen onFinish={() => setShowSplash(false)} />
+        )}
 
         {/* Presentational Screen Composition router */}
         {selectedBook ? (

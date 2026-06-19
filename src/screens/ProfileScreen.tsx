@@ -5,7 +5,7 @@ import { COLORS } from "../ui/colors";
 import { SPACING } from "../ui/spacing";
 import { TYPOGRAPHY } from "../ui/typography";
 import { Badge } from "../components/Badge";
-import  Permissions  from "expo";
+
 // Static mock data for reading history
 const READING_HISTORY = [
   {
